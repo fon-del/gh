@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Исторические события</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    #parent {
+      margin: 0 auto;
+      width: 700px;
+    }
+
+    #input {
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 10px;
+    }
+
+    #available-years {
+      margin-bottom: 15px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    #table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    #table td, #table th {
+      padding: 10px;
+      text-align: center;
+      border: 1px solid black;
+    }
+
+    #table th {
+      background-color: #f0f0f0;
+    }
+
+    .year-title {
+      text-align: left;
+      font-weight: bold;
+      background-color: #d0e6ff;
+    }
+  </style>
+</head>
+<body>
+  <div id="parent">
+    <input id="input" placeholder="Введите год и нажмите Enter">
+    <div id="available-years"></div>
+    <table id="table"></table>
+  </div>
+
+  <script>
+    // Хранение событий
+    const events = {
+      1939: [
+        { date: "01.09.1939", title: "Начало Второй мировой войны", description: "Германия напала на Польшу" }
+      ],
+      1961: [
+        { date: "12.04.1961", title: "Полет Гагарина", description: "Первый человек в космосе" }
+      ],
+      1969: [
+        { date: "20.07.1969", title: "Высадка на Луну", description: "Аполлон-11: Нил Армстронг сделал первый шаг" }
+      ],
+      1991: [
+        { date: "26.12.1991", title: "Распад СССР", description: "Окончание существования Советского Союза" }
+      ]
+    };
+
+    const input = document.getElementById("input");
+    const table = document.getElementById("table");
+    const availableYearsDiv = document.getElementById("available-years");
+
+    // Вывод списка доступных годов
+    availableYearsDiv.textContent = "Доступные годы: " + Object.keys(events).join(", ");
+
+    input.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        const year = input.value.trim();
+        renderTable(year);
+      }
+    });
+
+    function renderTable(year) {
+      table.innerHTML = ""; // очистка таблицы
+
+      if (!events[year]) {
+        table.innerHTML = "<tr><td colspan='3'>Нет данных для этого года</td></tr>";
+        return;
+      }
+
+      // Заголовок таблицы
+      const headerRow = document.createElement("tr");
+      headerRow.innerHTML = "<th>Дата</th><th>Название</th><th>Описание</th>";
+      table.appendChild(headerRow);
+
+      // События
+      events[year].forEach(ev => {
+        const row = document.createElement("tr");
+        row.innerHTML = `<td>${ev.date}</td><td>${ev.title}</td><td>${ev.description}</td>`;
+        table.appendChild(row);
+      });
+
+      // Дополнительно: строка с годом
+      const yearRow = document.createElement("tr");
+      yearRow.innerHTML = `<td colspan="3" class="year-title">Год: ${year}</td>`;
+      table.insertBefore(yearRow, table.firstChild);
+    }
+  </script>
+</body>
+</html>

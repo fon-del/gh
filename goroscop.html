@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Сайт предсказаний</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+            background-color: #f4f4f4;
+        }
+
+        #numberBox {
+            font-size: 48px;
+            margin: 30px;
+            height: 60px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        #prediction {
+            margin-top: 40px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .good {
+            color: green;
+        }
+
+        .bad {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+</h1> Узнай свою судьбу</h1>
+
+<div id="numberBox">0</div>
+
+<button id="startBtn">Запустить</button>
+<button id="stopBtn" disabled>Остановить</button>
+
+<div id="prediction"></div>
+
+<script>
+    const maxNumber = 10; // максимум чисел
+    let interval;
+    let currentNumber = 0;
+
+    const predictions = [
+        { text: "Сегодня тебя ждёт приятный сюрприз!", type: "good" },
+        { text: "Очень скоро произойдет что-то хорошее.", type: "good" },
+        { text: "Ты добьёшься успеха в важном деле.", type: "good" },
+        { text: "Удача будет на твоей стороне.", type: "good" },
+        { text: "Тебя ждёт интересная встреча.", type: "good" },
+
+        { text: "Будь осторожен сегодня.", type: "bad" },
+        { text: "Возможны неожиданные трудности.", type: "bad" },
+        { text: "Не принимай поспешных решений.", type: "bad" },
+        { text: "Кто-то может тебя разочаровать.", type: "bad" },
+        { text: "День потребует терпения.", type: "bad" }
+    ];
+
+    const numberBox = document.getElementById("numberBox");
+    const startBtn = document.getElementById("startBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const predictionDiv = document.getElementById("prediction");
+
+    startBtn.addEventListener("click", function() {
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+
+        interval = setInterval(function() {
+            currentNumber = Math.floor(Math.random() * maxNumber) + 1;
+            numberBox.textContent = currentNumber;
+        }, 100);
+    });
+
+    stopBtn.addEventListener("click", function() {
+        clearInterval(interval);
+        stopBtn.disabled = true;
+
+        const chosenPrediction = predictions[currentNumber - 1];
+
+        predictionDiv.textContent = chosenPrediction.text;
+        predictionDiv.classList.add(chosenPrediction.type);
+
+        // Убираем кнопки после выбора
+        startBtn.style.display = "none";
+        stopBtn.style.display = "none";
+    });
+</script>
+
+</body>
+</html>

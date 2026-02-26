@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Автодополнение стран</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin-top: 100px;
+        text-align: center;
+        background: #f4f4f4;
+    }
+
+    .autocomplete-container {
+        position: relative;
+        width: 300px;
+        margin: 0 auto;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        box-sizing: border-box;
+    }
+
+    .suggestions {
+        position: absolute;
+        width: 100%;
+        background: white;
+        border: 1px solid #ccc;
+        border-top: none;
+        max-height: 150px;
+        overflow-y: auto;
+        text-align: left;
+    }
+
+    .suggestion-item {
+        padding: 8px;
+        cursor: pointer;
+    }
+
+    .suggestion-item:hover {
+        background-color: #e0e0e0;
+    }
+</style>
+</head>
+<body>
+
+<h2>Введите название страны</h2>
+
+<div class="autocomplete-container">
+    <input type="text" id="countryInput" placeholder="Введите страну...">
+    <div id="suggestions" class="suggestions"></div>
+</div>
+
+<script>
+    const countries = ["Belarus", "Belgium", "Bulgaria"];
+
+    const input = document.getElementById("countryInput");
+    const suggestionsDiv = document.getElementById("suggestions");
+
+    input.addEventListener("input", function() {
+        const value = input.value.trim().toLowerCase();
+        suggestionsDiv.innerHTML = "";
+
+        if (value === "") return;
+
+        const filtered = countries.filter(country =>
+            country.toLowerCase().startsWith(value)
+        );
+
+        filtered.forEach(country => {
+            const div = document.createElement("div");
+            div.textContent = country;
+            div.classList.add("suggestion-item");
+
+            div.addEventListener("click", function() {
+                input.value = country;
+                suggestionsDiv.innerHTML = "";
+            });
+
+            suggestionsDiv.appendChild(div);
+        });
+    });
+
+    document.addEventListener("click", function(e) {
+        if (!e.target.closest(".autocomplete-container")) {
+            suggestionsDiv.innerHTML = "";
+        }
+    });
+</script>
+
+</body>
+</html>
